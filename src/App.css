@@ -1,0 +1,756 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible {
+  outline: 3px solid #a66bcd;
+  outline-offset: 5px;
+}
+
+::selection {
+  background: #e8b9e9;
+  color: #572f69;
+}
+
+/* ==================================
+   DREAMY BIRTHDAY BACKGROUND
+================================== */
+
+.birthday-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: #63466f;
+  background:
+    radial-gradient(ellipse at 15% 20%, #ffe0ef 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 75%, #dfd2ff 0%, transparent 45%),
+    linear-gradient(135deg, #fff0f7, #f4eaff 55%, #fceaf8);
+}
+
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(75px);
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+.glow-one {
+  width: 300px;
+  height: 300px;
+  background: #ffc3df;
+  top: 15%;
+  left: -100px;
+}
+
+.glow-two {
+  width: 350px;
+  height: 350px;
+  background: #d3baff;
+  right: -100px;
+  bottom: 5%;
+}
+
+.glow-three {
+  width: 200px;
+  height: 200px;
+  background: #ffffff;
+  top: 40%;
+  left: 40%;
+}
+
+/* ==================================
+   NAVIGATION
+================================== */
+
+.top-nav {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  padding: 28px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, #ed91bb, #b48ae5);
+  box-shadow: 0 5px 15px #d9a2d566;
+}
+
+.nav-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #a17eae;
+}
+
+/* ==================================
+   FLOATING DECORATIONS
+================================== */
+
+.floating-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floating-item {
+  position: absolute;
+  bottom: 0;
+  color: #d99cc9;
+  opacity: 0;
+}
+
+.floating-item svg {
+  width: 20px;
+  height: 20px;
+  filter: drop-shadow(0 3px 5px #d9a3d655);
+}
+
+/* ==================================
+   ORIGINAL WELCOME SCREEN
+================================== */
+
+.hero {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px 70px;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
+}
+
+.birthday-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 19px;
+  border: 1px solid #ffffffb8;
+  border-radius: 50px;
+  background: #ffffff78;
+  color: #a47aae;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  box-shadow: 0 5px 25px #c99bc51a;
+}
+
+.hero-heart {
+  margin: 34px auto 20px;
+  font-size: 65px;
+  filter: drop-shadow(0 8px 15px #e5a2c888);
+}
+
+.greeting {
+  color: #a27cae;
+  font-size: 16px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 8vw, 82px);
+  font-weight: 600;
+  letter-spacing: -2px;
+  line-height: 1.15;
+  color: #694c78;
+}
+
+.hero h1 span {
+  background: linear-gradient(110deg, #df8eb9, #a47bdb, #df8eb9);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientMove 5s ease infinite;
+}
+
+@keyframes gradientMove {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.hero-description {
+  max-width: 430px;
+  margin: 23px auto 25px;
+  color: #93799f;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  color: #d88eb7;
+  margin: 28px auto;
+}
+
+.hero-divider span {
+  width: 55px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #dba5d4);
+}
+
+.hero-divider span:last-child {
+  transform: rotate(180deg);
+}
+
+.birthday-message {
+  color: #9b7ca7;
+  font-size: 14px;
+  font-style: italic;
+  margin-bottom: 28px;
+}
+
+.start-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 17px 32px;
+  min-width: 225px;
+  border: 1px solid #ffffff99;
+  border-radius: 50px;
+  color: white;
+  background: linear-gradient(110deg, #e99dc4, #b28be4);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  box-shadow: 0 12px 30px #c18bd366;
+  transition: box-shadow 0.3s ease;
+}
+
+.start-button:hover {
+  box-shadow: 0 15px 40px #b88bdd88;
+}
+
+.start-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.bottom-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 30px;
+  color: #b394bb;
+  font-size: 11px;
+  letter-spacing: 0.7px;
+}
+
+.side-decoration {
+  position: absolute;
+  top: 25%;
+  right: 12%;
+  color: #c69add;
+  font-size: 65px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ==================================
+   FOOTER
+================================== */
+
+.page-footer {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 22px;
+  color: #b18dbb;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.page-footer span {
+  color: #dc94bd;
+}
+
+/* ==================================
+   GAME SCREENS
+================================== */
+
+.game-screen {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px 60px;
+}
+
+.game-card {
+  width: 100%;
+  max-width: 560px;
+  padding: 40px;
+  border: 1px solid #ffffffd9;
+  border-radius: 30px;
+  text-align: center;
+  background: #ffffff80;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 20px 70px #b58acb20;
+}
+
+.level-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  color: #bb87d4;
+  background: linear-gradient(135deg, #ffe1f0, #e6d8ff);
+}
+
+.eyebrow {
+  margin-bottom: 14px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #b17fbd;
+}
+
+.game-card h2 {
+  font-family: 'Playfair Display', serif;
+  color: #765781;
+  font-size: clamp(27px, 5vw, 37px);
+  line-height: 1.3;
+  margin-bottom: 18px;
+}
+
+.game-description {
+  max-width: 410px;
+  margin: 0 auto 25px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #947c9d;
+}
+
+/* Progress tracker */
+
+.progress-container {
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 5px;
+  margin-bottom: 35px;
+}
+
+.progress-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  color: #aa8bb5;
+  font-size: 10px;
+}
+
+.progress-dot {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #e6d3ed;
+  background: #ffffff9c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.progress-dot.active {
+  color: white;
+  border-color: transparent;
+  background: linear-gradient(135deg, #e89cc6, #b58ae0);
+  box-shadow: 0 5px 15px #c59ad555;
+}
+
+/* Quiz */
+
+.question-count {
+  margin: 20px 0 10px;
+  color: #b18abf;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.quiz-progress {
+  height: 6px;
+  width: 100%;
+  border-radius: 20px;
+  background: #eddef2;
+  overflow: hidden;
+  margin-bottom: 27px;
+}
+
+.quiz-progress div {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #eea2c8, #b794e5);
+  transition: width 0.3s ease;
+}
+
+.game-card h3 {
+  color: #765781;
+  font-size: 17px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.answer-list {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.answer-option {
+  width: 100%;
+  padding: 15px 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid #ead8ee;
+  border-radius: 15px;
+  color: #856b90;
+  background: #ffffffa8;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.answer-option:hover,
+.answer-option.selected {
+  border-color: #d49bce;
+  background: #fbeafa;
+  color: #9d65ad;
+  transform: translateY(-2px);
+}
+
+.answer-circle {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ddc8e5;
+  border-radius: 50%;
+  font-size: 12px;
+}
+
+.answer-option.selected .answer-circle {
+  color: white;
+  border-color: #c18dd2;
+  background: #c18dd2;
+}
+
+/* Star collecting game */
+
+.star-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 20px;
+  margin-bottom: 15px;
+  border-radius: 30px;
+  background: #f9eaf6;
+  color: #a774b6;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.star-field {
+  width: 100%;
+  height: 280px;
+  position: relative;
+  margin: 0 auto 22px;
+  border: 1px solid #eedcf1;
+  border-radius: 22px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 50%, #ffffff, transparent 60%),
+    linear-gradient(135deg, #fce7f4, #eee4ff);
+}
+
+.star-field-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 48px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.collectible-star {
+  position: absolute;
+  z-index: 2;
+  padding: 10px;
+  border: none;
+  border-radius: 50%;
+  color: #e7a4cc;
+  background: #ffffffa8;
+  cursor: pointer;
+  filter: drop-shadow(0 5px 9px #d6a1d988);
+}
+
+.collectible-star.collected {
+  pointer-events: none;
+}
+
+/* Treasure */
+
+.treasure-chest {
+  display: block;
+  margin: 20px auto;
+  padding: 15px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #ffe1ed, #e8d5ff);
+  font-size: 95px;
+  cursor: pointer;
+  filter: drop-shadow(0 10px 20px #bd94d666);
+}
+
+.treasure-reveal {
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 20px;
+  background: #fceafa;
+  color: #a46db2;
+}
+
+.treasure-reveal p {
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+.treasure-reveal h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+/* Final letter */
+
+.final-gift {
+  margin-bottom: 20px;
+  font-size: 65px;
+}
+
+.letter {
+  padding: 25px;
+  margin: 25px 0;
+  border: 1px solid #f0dced;
+  border-radius: 20px;
+  background: #fffafd;
+  color: #856c8d;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.letter p {
+  margin-bottom: 15px;
+}
+
+.letter-signature {
+  padding-top: 15px;
+  color: #b079b6;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+}
+
+.final-celebration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  color: #b47fbe;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.replay-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px auto 0;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  color: #a17eac;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* ==================================
+   RESPONSIVE
+================================== */
+
+@media (max-width: 600px) {
+  .top-nav {
+    padding: 20px 6%;
+  }
+
+  .brand {
+    font-size: 13px;
+  }
+
+  .nav-label {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .hero {
+    padding: 40px 22px 55px;
+  }
+
+  .hero-heart {
+    font-size: 55px;
+    margin-top: 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(43px, 12vw, 62px);
+    letter-spacing: -1.5px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+    max-width: 310px;
+  }
+
+  .birthday-tag {
+    font-size: 9px;
+    padding: 10px 14px;
+    letter-spacing: 1.3px;
+  }
+
+  .side-decoration {
+    right: 3%;
+    top: 12%;
+    font-size: 38px;
+  }
+
+  .start-button {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .game-screen {
+    padding: 25px 15px 45px;
+  }
+
+  .game-card {
+    padding: 28px 19px;
+    border-radius: 24px;
+  }
+
+  .progress-container {
+    margin-bottom: 25px;
+  }
+
+  .progress-stage {
+    font-size: 9px;
+  }
+
+  .progress-dot {
+    width: 27px;
+    height: 27px;
+  }
+
+  .star-field {
+    height: 260px;
+  }
+
+  .letter {
+    padding: 20px;
+    font-size: 13px;
+  }
+
+  .treasure-chest {
+    font-size: 75px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
